@@ -55,8 +55,7 @@ La visualización emplea la semilla 41 y los valores elegidos en validación. Al
 
 En datos/, train.npy, val.npy y test.npy tienen ejes noche, franja y acción. Cada CSV de ejecución lleva fase, método, semilla, alpha y fracción de descenso en su nombre. Cada fila contiene escenario, ingresos, sobras, margen, retorno y número de franjas rebajadas. El orden de las filas indica el episodio. Las reglas usan 0 y 1 como parámetros de relleno. En resumen.csv el valor 0 en umbral indica que no se alcanzó. Para las reglas el umbral carece de interpretación de aprendizaje. elegidos.json contiene los pares seleccionados. metricas.csv agrupa la prueba, por_dia.csv separa los dos niveles de demanda y PD_eval.csv recoge la planificación. Los archivos NPZ de modelos/ contienen q y b. La segunda matriz está vacía salvo en Double Q. Las filas se indexan mediante (alta × 8 + franja) × 71 + stock.
 
-## Entrega y autoría
+## autoría
 
-La memoria de trabajo está en Memoria.pdf y su fuente editable en Memoria.html. Después de publicar el repositorio en GitHub y revisar personalmente el código, ejecuta `python finalizar.py`. Introduce la URL pública y las verificaciones que realmente hayas hecho. El script crea Memoria_final.html y lo abre en el navegador. Comprueba la portada y la página 9. Usa Ctrl+P, papel A4, escala 100 %, fondos activados, sin cabeceras ni pies del navegador, y guarda el PDF. El script no publica contenido.
-
-Se usó ChatGPT para el diseño, la implementación de los algoritmos, la ejecución, las comprobaciones automatizadas y la redacción. Véase la declaración de la memoria. Referencias metodológicas principales: [Watkins y Dayan, 1992](https://doi.org/10.1007/BF00992698) y [Van Hasselt, 2010](https://papers.nips.cc/paper_files/paper/2010/file/091d584fced301b442654dd8c23b3fc9-Paper.pdf).
+La memoria de trabajo está en Memoria.pdf y su fuente editable en Memoria.html.
+Se usó ChatGPT para el diseño, la implementación de los algoritmos,as comprobaciones automatizadas . Véase la declaración de la memoria. Referencias metodológicas principales: [Watkins y Dayan, 1992](https://doi.org/10.1007/BF00992698) y [Van Hasselt, 2010](https://papers.nips.cc/paper_files/paper/2010/file/091d584fced301b442654dd8c23b3fc9-Paper.pdf).
