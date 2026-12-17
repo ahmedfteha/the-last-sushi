@@ -1,0 +1,31 @@
+stock: 70
+coste: 15
+precios: [35, 31.5, 28, 24.5, 21, 17.5]
+penalizacion: 5
+periodos: 8
+demanda_base: [65, 77]
+dias_altos: [4, 5]
+semanas: {train: 500, val: 50, test: 200}
+semillas_demanda: {train: 10231, val: 34762, test: 67910}
+semillas_val: [11, 22, 33]
+semillas_test: [41, 52, 63, 74, 85]
+episodios: 10000
+bloque: 250
+umbral: 1180
+alpha: 0.1
+epsilon_inicial: 0.8
+epsilon_final: 0.02
+decaimiento: 0.7
+gamma: 1.0
+barrido:
+  alpha: [0.02, 0.05, 0.1, 0.2, 0.4]
+  decaimiento: [0.2, 0.4, 0.55, 0.7, 0.9]
+referencias: [Azar, Fijo, Cierre, Stock]
+metodos: [Q, Double]
+accion_cierre: 2
+minimo_stock: 12
+sensibilidad:
+  coeficientes: [0.07, 0.135, 0.20]
+  semanas: 50
+  semilla: 400000
+bootstrap: {semilla: 502, repeticiones: 5000}

@@ -1,0 +1,114 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Sushi · Entrenamiento</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e8;color:#202c2b;font:15px system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1180px;margin:auto;padding:20px 30px 50px}
+header,nav,.line,.tabs,.prices,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,.line{justify-content:space-between}
+header{margin-bottom:20px}h1{font:bold 36px Georgia,serif;letter-spacing:-1.6px;margin:0}h1 i{color:#c64327}h2{font:bold 22px Georgia;margin:0}
+small,.eyebrow{font:bold 11px system-ui;letter-spacing:1.35px;text-transform:uppercase;color:#63716c}button,select{cursor:pointer;background:#fffcf6;border:1px solid #d5cdbf;padding:10px 15px;border-radius:8px;font:600 14px system-ui;color:inherit}select{appearance:none;line-height:20px;background:#fffcf6;padding-right:24px}button:hover,select:hover{border-color:#c64c30}button:disabled{opacity:.5;cursor:default}
+.primary,.tabs .active{color:white;background:#193d38;border-color:#193d38}.tabs{gap:4px}nav{background:#eee7dc;padding:11px;border-radius:12px;gap:9px;margin-bottom:16px}nav label{position:relative}nav label:after{content:'▾';position:absolute;right:9px;top:11px;pointer-events:none}
+#progress{margin-left:auto;font-size:13px;font-weight:bold;padding-right:6px}
+.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:16px}.box{background:#fffdf9;border:1px solid #ded7c9;border-radius:16px;padding:20px;min-width:0}
+#bar{background:#183c37;color:white;position:relative;overflow:hidden;border:0}#bar small{color:#c0d8c8}
+#clock{font:bold 27px Georgia}#day{font-size:15px;color:#d9e3cb}#counter{font:bold 39px Georgia}#counter span{font:15px system-ui;color:#d9e3cb}
+#shelf{display:grid;grid-template-columns:repeat(10,1fr);gap:4px 7px;margin:14px 0 12px;padding:12px;background:repeating-linear-gradient(3deg,#bd8050 0,#c18a57 3px,#c88e59 4px,#c78f5a 9px);border:4px solid #996239;border-radius:11px;box-shadow:0 6px 0 #102c29}
+.tray{aspect-ratio:1.85;background:#2c2823;border:2px solid #171d1a;display:flex;gap:6%;padding:5%;border-radius:5px;align-items:center;box-shadow:0 2px 2px #522a2377;transition:opacity .32s,transform .36s}
+.tray i{display:block;width:40%;height:80%;background:repeating-linear-gradient(120deg,#ff784d 0 4px,#ffbc88 4px 6px);border-radius:45%;box-shadow:0 3px #fff3da;transform:rotate(-8deg)}
+.tray b{width:26%;aspect-ratio:1;border-radius:100%;background:radial-gradient(#de6f42 0 24%,#fff6dc 26% 53%,#26372b 56%);transform:rotate(8deg)}.tray b:last-child{background:radial-gradient(#88ba6d 0 22%,#fff6dc 26% 53%,#26372b 56%)}
+.tray.empty{opacity:.12;transform:translateY(-2px) scale(.93)}.tray.sold{opacity:.24;transform:translateY(-4px)}
+#sale{color:#ffda8b;font-weight:bold}#sale em{display:inline-block;font-style:normal;animation:serve .6s ease-out}@keyframes serve{from{transform:translateX(-10px);opacity:.85}}
+#price{color:#ba4025;font:bold 43px Georgia}#discount{background:#fae3d7;color:#9e321b;font-weight:bold;border-radius:8px;padding:7px 12px}.prices{justify-content:space-between;margin:5px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:7px 4px;border-bottom:1px solid #ebe4da}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#65716c}tr.now{background:#fceade;color:#a4341d;font-weight:bold}
+.track{height:5px;background:#e7dfd1;border-radius:10px;margin:8px 0 3px}#fill{height:100%;background:#c9472f;border-radius:8px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}#stats div{padding:13px 18px}#stats b{font:bold 25px Georgia;display:block;margin-top:3px}
+#chart{width:100%;display:block}p{color:#58655e;font-size:14px;line-height:1.5;margin:10px 0 0}#final{margin-bottom:15px;background:#e2eee3}#result td{padding:15px 6px}#result{overflow:auto}#result h2{margin-bottom:14px}#result tr:nth-child(2),#result tr:nth-child(3){color:#9e321b}#notice{font-size:13px;color:#964527}#status{font-size:13px;color:#65716c}
+@media(max-width:800px){main{padding:14px}.grid{grid-template-columns:1fr}#stats{grid-template-columns:1fr 1fr}#shelf{gap:4px}.box{padding:14px}button,select{font-size:13px;padding:9px}select{padding-right:23px}#progress{margin-left:0}h1{font-size:31px}.tray{border-width:1px}}
+</style>
+<main><header><div><h1>The Last <i>Sushi</i></h1><small>Precios dinámicos · Turno de cena</small></div>
+<div class="tabs"><button class="active" id="train">Entrenamiento</button><button id="results">Resultados del estudio</button></div></header>
+<section id="live">
+<nav><label><select aria-label="Algoritmo" id="method"><option value="Q">Q-learning</option><option value="Double">Double Q-learning</option></select></label>
+<button class="primary" id="pause">Pausa</button><button id="one">+30 min</button>
+<label><select aria-label="Velocidad" id="speed"><option value="1">Tiempo lento</option><option value="2">Rápido</option><option value="8">1 noche / ciclo</option><option value="80">10 noches / ciclo</option><option value="800">100 noches / ciclo</option><option value="4000">Turbo</option></select></label>
+<button id="restart">Reiniciar</button><span id="progress">Conectando…</span></nav>
+<div class="box" id="final" hidden></div>
+<div class="grid"><div id="bar" class="box">
+<div class="line"><div><small>Bandejas en vitrina</small><div id="counter"></div></div><div style="text-align:right"><div id="clock"></div><div id="day"></div></div></div>
+<div id="shelf"></div><div class="line"><div id="sale"></div><small>1 bandeja por casilla</small></div></div>
+<div class="box"><small>Precio aplicado</small><div class="prices"><span id="price"></span><span id="discount"></span></div>
+<table><thead><tr><th>Desde</th><th>Precio</th><th>Ventas</th><th>Quedan</th></tr></thead><tbody id="ledger"></tbody></table>
+<p id="status"></p></div></div>
+<div id="stats">
+<div class="box"><small>Ingresos de hoy</small><b id="income"></b></div>
+<div class="box"><small>Último cierre · sobras</small><b id="left"></b></div>
+<div class="box"><small>Último margen</small><b id="margin"></b></div>
+<div class="box"><small>Exploración ε</small><b id="eps"></b></div>
+</div>
+<div class="box"><div class="line"><h2>Curva de aprendizaje</h2><span id="mean"></span></div><div class="track"><div id="fill"></div></div><canvas width="1100" height="174" id="chart"></canvas>
+<p>Retorno por noche = ingresos − 1.050 € de preparación − 5 € por bandeja sobrante. Cada punto resume 50 noches. La penalización representa una preferencia por reducir residuos.</p></div>
+<p id="notice">Simulación con datos sintéticos. Cambiar de método, reiniciar o recargar comienza desde cero. Los modos rápidos procesan todos los pasos aunque solo muestran el último del ciclo.</p>
+</section>
+<section hidden id="result" class="box"><h2>Prueba independiente · 1.400 noches</h2>
+<p>Estas cifras pertenecen al estudio guardado. La pestaña de entrenamiento muestra tu ejecución individual. Al consultar esta tabla se pausa el turno.</p>
+<table id="table"></table><p>Los dos agentes y Azar usan cinco semillas. Fijo mantiene 35 €. Cierre descuenta el 20 % a las 23:30. Stock lo hace solo si quedan al menos 12 bandejas. PD estima la demanda con el banco de entrenamiento y calcula decisiones por programación dinámica.</p><p>El margen descuenta la preparación. El retorno incluye además la penalización por sobras. Agotar existencias pronto puede impedir ventas posteriores.</p></section>
+</main>
+<script>
+const $=s=>document.getElementById(s),fmt=(x,n=2)=>Number(x).toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n}),money=x=>fmt(x)+' €';
+const hour=i=>String(20+Math.floor(i/2)).padStart(2,'0')+':'+(i%2?'30':'00');
+const days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+let run=true,finished=false,pending='Q',single=false,last=null,timer;
+function plot(data){
+ const c=$('chart').getContext('2d');c.clearRect(0,0,1100,174);
+ const max=Math.max(500,Math.ceil(data.length*50/500)*500);
+ const y=v=>145-(v-400)*.12;
+ c.font='14px system-ui';c.fillStyle='#52635b';
+ for(let i=400;i<=1400;i+=250){c.fillText(i+' €',2,y(i)+4);c.fillStyle='#ebe3d9';c.fillRect(73,y(i),1008,1);c.fillStyle='#52635b'}
+ for(let i=0;i<6;i++)c.fillText(String(i*max/5),69+i*196,169);
+ if(!data.length){c.fillText('Primer punto tras 50 noches. Elige Turbo para acelerar.',175,80);return}
+ c.beginPath();data.forEach((v,i)=>c.lineTo(73+1008*(i+1)*50/max,y(v)));c.strokeStyle='#c44526';c.lineWidth=3;c.stroke();
+ c.fillStyle='#c44526';c.beginPath();c.arc(73+1008*data.length*50/max,y(data.at(-1)),4,0,2*Math.PI);c.fill();
+}
+function render(z){
+ last=z;finished=!!z.final;if(finished)run=false;
+ const t=z.caja.length,[sold,a,inc,stock]=z.caja.at(-1),closed=t===8;
+ if($('shelf').childElementCount!==z.stock)$('shelf').innerHTML='<div class="tray"><i></i><b></b><b></b></div>'.repeat(z.stock);
+ Array.from($('shelf').children).forEach((el,i)=>el.className='tray'+(i<stock?'':i<stock+sold?' sold':' empty'));
+ $('clock').textContent=closed?'00:00 · Cierre':hour(t);
+ $('counter').innerHTML=stock+' <span>/ '+z.stock+'</span>';
+ $('sale').innerHTML='<em>'+sold+' vendidas en 30 min'+(closed?' · '+stock+' sobrantes':'')+'</em>';
+ $('day').textContent=days[z.dia]+' · '+([4,5].includes(z.dia)?'Demanda alta':'Demanda normal');
+ $('progress').textContent='Noche '+(z.n+(closed?0:1))+' / '+z.total;
+ $('price').textContent=money(z.precios[a]);$('discount').textContent=a?'−'+10*a+' %':'Precio base';
+ $('ledger').innerHTML=Array.from({length:8},(_,i)=>{let r=z.caja[i];return '<tr class="'+(i===t-1?'now':'')+'"><td>'+hour(i)+'</td><td>'+(r?money(z.precios[r[1]]):'—')+'</td><td>'+(r?r[0]:'—')+'</td><td>'+(r?r[3]:'—')+'</td></tr>'}).join('');
+ $('status').textContent='Semilla 41   ·   α = '+fmt(z.alpha)+'   ·   γ = 1';
+ $('income').textContent=money(inc);$('left').textContent=z.reciente?z.reciente[2]+' uds.':'—';$('margin').textContent=z.reciente?money(z.reciente[3]):'—';$('eps').textContent=fmt(z.eps*100,1)+' %';
+ $('mean').textContent=z.curva.length?'Último bloque · '+money(z.curva.at(-1)):z.n+' / 50 noches';
+ $('fill').style.width=(100*z.n/z.total)+'%';plot(z.curva);
+ $('final').hidden=!finished;
+ if(finished){let f=z.final;$('final').innerHTML='<h2>Entrenamiento completo</h2><p>Prueba sin exploración · '+f.n+' noches · Retorno '+money(f.media[4])+' · Margen '+money(f.media[3])+' · Sobras '+fmt(f.media[2])+' por noche.<br>Archivos guardados en '+f.ruta+'</p>'}
+ controls();
+}
+function controls(){
+ $('pause').disabled=$('one').disabled=finished;
+ $('pause').textContent=finished?'Finalizado':run?'Pausa':'Continuar';
+}
+async function loop(){
+ if(pending||(!finished&&(single||run))){
+ const mode=pending||(single||$('speed').value==='2'?'1':$('speed').value);pending=null;single=false;
+ try{const r=await fetch('/'+mode,{method:'POST',headers:{'X-Sushi':'local'}});if(!r.ok)throw Error();const z=await r.json();if(!pending)render(z)}
+ catch{run=false;$('progress').textContent='Revisa la terminal y abre proyecto.py de nuevo.'}
+ }
+ let speed=$('speed').value;
+ timer=setTimeout(loop,(!run||pending)?60:speed==='1'?1050:speed==='2'?200:speed==='8'?320:speed==='4000'?45:105)
+}
+$('pause').onclick=()=>{run=!run;controls()};
+$('one').onclick=()=>{run=false;single=true;controls()};
+$('method').onchange=$('restart').onclick=()=>{pending=$('method').value;run=true;finished=single=false;$('final').hidden=true;$('speed').value='1';controls()};
+$('train').onclick=()=>{$('live').hidden=false;$('result').hidden=true;$('train').className='active';$('results').className=''};
+$('results').onclick=async()=>{
+ run=false;controls();$('live').hidden=true;$('result').hidden=false;$('train').className='';$('results').className='active';
+ const names={Q:'Q-learning',Double:'Double Q-learning',PD:'PD empírica'};
+ const rows=await(await fetch('/resultados')).json();
+ $('table').innerHTML='<tr><th>Política</th><th>Margen</th><th>Sobras</th><th>Retorno</th><th>Sin sobras</th></tr>'+rows.map(r=>'<tr><td>'+(names[r.metodo]||r.metodo)+'</td><td>'+money(r.margen)+'</td><td>'+fmt(r.sobras)+'</td><td>'+money(r.retorno)+'</td><td>'+fmt(r.sin_sobras_pct,1)+' %</td></tr>').join('')
+};
+loop()
+</script></html>

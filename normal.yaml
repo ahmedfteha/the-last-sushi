@@ -1,0 +1,15 @@
+# A_1 = índice de precio. L_1 = demanda de las bandejas.
+# Las otras variables las requiere Pricing. No afectan a L_1.
+X: {type: exogenous, dependencies: null, level_offset: 0}
+A_1: {type: price, dependencies: null, level_offset: 0}
+A_2: {type: price, dependencies: {1: {A_1: {p: 0.0}}}, level_offset: 0}
+L_1:
+  type: bookings
+  dependencies: {1: {A_1: {p: 0.0, d: -0.135}}}
+  kernel_params: {d0: 15.95776792975501, p0: 0.12, d0_low: 1, beta_low: 0, regular_demand_p: 1.0}
+  level_offset: 1
+L_2:
+  type: bookings
+  dependencies: {1: {A_1: {p: 0.0, d: 0.0}}}
+  kernel_params: {d0: 1, p0: 0.12, d0_low: 1, beta_low: 0, regular_demand_p: 1.0}
+  level_offset: 1
